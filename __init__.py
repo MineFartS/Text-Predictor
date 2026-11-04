@@ -1,7 +1,5 @@
 from philh_myftp_biz.terminal.Args import Args
-from philh_myftp_biz.json import List
 from functools import cached_property
-from philh_myftp_biz.pc import loc
 from dataclasses import dataclass
 
 #=======================================================
@@ -10,14 +8,7 @@ Args.Arg('lines', 20, None, int)
 
 #=======================================================
 
-_cachef = loc.script.child('cache.pkl')
-
-try:
-    _cachef.PKL.read()
-except (AttributeError, EOFError):
-    _cachef.delete()
-
-cache: List['Word'] = _cachef.PKL.List
+cache: list['Word'] = []
 
 #=======================================================
 
@@ -33,7 +24,10 @@ class Word:
 
     @cached_property
     def line(self) -> list['Word']:
-        return cache.filtered(lambda w: w.rline==self.rline).read()
+        return list(filter(
+            lambda w: w.rline==self.rline,
+            cache
+        ))
 
     @cached_property
     def next(self) -> 'None|Word':

@@ -4,32 +4,30 @@ from . import cache, Word
 from random import choice
 import shlex
 
-if len(cache) < Args['lines']:
+train_txt = loc.script.child('train.txt')
 
-    train_txt = loc.script.child('train.txt')
+for line in train_txt.open().readlines()[:Args['lines']]:
 
-    for line in train_txt.open().readlines()[:Args['lines']]:
+    try:
+        rline: list[str] = shlex.split(line.lower())
+    except ValueError:
+        continue
 
-        try:
-            rline: list[str] = shlex.split(line.lower())
-        except ValueError:
-            continue
-
-        for x, rword in enumerate(rline):
-            if rword != "":
-                word = Word(
-                    rline = rline,
-                    index = x
-                )
-                print(word)
-                cache += word
+    for x, rword in enumerate(rline):
+        if rword != "":
+            word = Word(
+                rline = rline,
+                index = x
+            )
+            print(word)
+            cache += [word]
 
 print('\n\n', flush=True)
 
 sentence: list[str] = []
 while True:
 
-    word: Word = choice(cache.read())
+    word: Word = choice(cache)
     while word.nexts:
         sentence += [word.word]
         word = choice(word.nexts)
