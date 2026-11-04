@@ -29,10 +29,10 @@ print('\n\n', flush=True)
 sentence: list[str] = []
 while True:
 
-    word  = choice(cache.read())
-    while word.next:
+    word: Word = choice(cache.read())
+    while word.nexts:
         sentence += [word.word]
-        word = word.next[0]
+        word = choice(word.nexts)
 
     if sentence:
         print(sentence[0].title(), *sentence[1:], sep=' ', end='')

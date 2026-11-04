@@ -30,18 +30,19 @@ class Word:
     @cached_property
     def word(self) -> str:
         return self.rline[self.index].strip(' ().,?\\/\n-:').replace('.', '')
-    
+
     @cached_property
     def line(self) -> list['Word']:
         return cache.filtered(lambda w: w.rline==self.rline).read()
 
     @cached_property
-    def prev(self) -> list['Word']:
-        return [w for w in self.line if w.index<self.index]
-    
+    def next(self) -> 'None|Word':
+        if len(self.line) > self.index+1:
+            return self.line[self.index+1]
+
     @cached_property
-    def next(self) -> list['Word']:
-        return [w for w in self.line if w.index>self.index]
+    def nexts(self) -> list['Word']:
+        return [w.next for w in self.instances if w.next]
 
     def __repr__(self) -> str:
         return f'Word({self.word})'
