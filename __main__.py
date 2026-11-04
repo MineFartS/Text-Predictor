@@ -2,7 +2,6 @@ from philh_myftp_biz.terminal.Args import Args
 from philh_myftp_biz.pc import loc
 from . import cache, Word
 from random import choice
-from time import sleep
 import shlex
 
 train_txt = loc.script.child('train.txt')
@@ -37,5 +36,4 @@ while True:
         print(sentence[0].title(), *sentence[1:], sep=' ', end='')
         print('.\n\n', flush=True)
         sentence = []
-        sleep(1)
 
