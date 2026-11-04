@@ -24,14 +24,18 @@ if len(cache) < Args['lines']:
                 print(word)
                 cache += word
 
-word  = choice(cache.read())
-while True:
-    
-    print(' ' + word.word, flush=True, end="")
+print('\n\n', flush=True)
 
-    if word.next:
+sentence: list[str] = []
+while True:
+
+    word  = choice(cache.read())
+    while word.next:
+        sentence += [word.word]
         word = word.next[0]
-    else:
-        print('.', flush=True)
-        word  = choice(cache.read())
+
+    if sentence:
+        print(sentence[0].title(), *sentence[1:], sep=' ', end='')
+        print('.\n\n', flush=True)
+        sentence = []
 
